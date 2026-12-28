@@ -1942,10 +1942,27 @@ const scene3=[
  [12,1273,3466,335,171,'glint'],
  [13,894,3034,256,196,'glint']
 ];
-scene3.forEach(([n,x,y,w,h,cls])=>art(riser,n,n===8||n===9?0:1920-(1920-x)*.83,(y-2648)*.83-31,n===8||n===9?1920:w*.83,h*.83,cls));
-art(de,15,53,28,292,142);
-art(de,16,390,54,65,61);
-art(de,14,1600,718,254,319,'hanging','hang-photo');
+const portraitParts=scene3.map(([n,x,y,w,h,cls])=>{
+ const fullLine=n===8||n===9,bx=fullLine?0:1920-(1920-x)*.83,by=(y-2648)*.83-31,bw=fullLine?1920:w*.83,bh=h*.83;
+ const el=art(riser,n,bx,by,bw,bh,cls);
+ return {n,fullLine,bx,by,bw,bh,el};
+});
+const globe=art(de,15,53,28,292,142);
+const omegaSymbol=art(de,16,390,54,65,61);
+const cornerPhoto=art(de,14,1600,718,254,319,'hanging','hang-photo');
+// All photographic layers are right-anchored as one composition. Only the decorative red ribbons stretch to the full window.
+function fitPortraitEdges(sideGap,verticalGap){
+ const g=sideGap/(portrait?.5625:1),v=portrait?0:verticalGap;
+ portraitParts.forEach(({n,fullLine,bx,by,bw,bh,el})=>{
+   if(fullLine)box(el,-g-2,by+v,1920+2*g+4,bh);
+   else box(el,bx+g+1,by+(n===6?-v:v),bw,bh);
+ });
+ box(globe,53-g,28-v,292,142);box(omegaSymbol,390-g,54-v,65,61);
+ box(cornerPhoto,1600+g,718+v,254,319);
+ const paper=byId('paper'),copy=paper.querySelector('.copy');
+ if(portrait){paper.style.removeProperty('left');paper.style.removeProperty('width');paper.style.removeProperty('top');copy.style.removeProperty('right')}
+ else{paper.style.left=px(-sideGap-1);paper.style.width=px(1091+sideGap);paper.style.top=px(707+v);copy.style.right=px(62+sideGap)}
+}
 const space=byId('space-decoration'),pics=byId('pictures');
 art(space,21,54,46,255,272);
 art(space,23,368,58,216,90);
@@ -1965,7 +1982,7 @@ const smooth=(a,b,x)=>{const v=clamp((x-a)/(b-a));return v*v*(3-2*v)};
 const set=(el,o,t)=>{el.style.opacity=o;if(t!==undefined)el.style.transform=t};
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,target=0,raf=0,portrait=false,edgeOffset=0;
-function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;portrait=w/h<1;canvas.classList.toggle('portrait',portrait);const scale=Math.min(w/(portrait?1080:1920),h/(portrait?1920:1080));canvas.style.transform='translate(-50%,-50%) scale('+scale+')';canvas.style.setProperty('--omega-view-w',px(Math.ceil(w/scale)+2));canvas.style.setProperty('--omega-view-h',px(Math.ceil(h/scale)+2));const logicalWidth=portrait?1080:1920;const sideGap=Math.max(0,(w/scale-logicalWidth)/2);edgeOffset=sideGap/(portrait?.5625*.94:1);onScroll(true)}
+function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;portrait=w/h<1;canvas.classList.toggle('portrait',portrait);const scale=Math.min(w/(portrait?1080:1920),h/(portrait?1920:1080));canvas.style.transform='translate(-50%,-50%) scale('+scale+')';canvas.style.setProperty('--omega-view-w',px(Math.ceil(w/scale)+2));canvas.style.setProperty('--omega-view-h',px(Math.ceil(h/scale)+2));const logicalWidth=portrait?1080:1920;const sideGap=Math.max(0,(w/scale-logicalWidth)/2);edgeOffset=sideGap/(portrait?.5625*.94:1);const logicalHeight=portrait?1920:1080;const verticalGap=Math.max(0,(h/scale-logicalHeight)/2);fitPortraitEdges(sideGap,verticalGap);onScroll(true)}
 function draw(p){
  const a0=1-smooth(.84,1.14,p),a1=smooth(.82,1.13,p)*(1-smooth(1.83,2.13,p)),a2=smooth(1.83,2.12,p)*(1-smooth(2.84,3.14,p)),a3=smooth(2.86,3.15,p);
  const aa=[a0,a1,a2,a3];let active=aa.indexOf(Math.max(...aa));stages.forEach((s,i)=>{s.style.opacity=aa[i];s.setAttribute('aria-hidden',i===active?'false':'true')});
