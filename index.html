@@ -23,7 +23,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -147,7 +147,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -669,7 +669,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -1236,7 +1236,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -1762,7 +1762,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -1827,6 +1827,8 @@ h1{font:500 112px/.93 var(--display);letter-spacing:-.02em;color:#e8e4de}
 .tv .screen-flicker{background:#fff}
 #portrait-riser{position:absolute;inset:0;will-change:transform}
 #portrait-bg{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+#canvas:not(.portrait) #s3{overflow:visible}
+#canvas:not(.portrait) #portrait-bg{inset:auto;left:50%;top:50%;width:var(--omega-view-w,1920px);height:var(--omega-view-h,1080px);transform:translate(-50%,-50%)}
 .red-line{animation:red-glow 4.7s ease-in-out infinite alternate;will-change:filter,opacity}
 .red-line:nth-of-type(2n){animation-delay:-2.3s}
 @keyframes red-glow{0%{filter:brightness(.68) saturate(.9);opacity:.65} 50%{filter:brightness(1.64) saturate(1.2);opacity:1} 100%{filter:brightness(.92) saturate(1.04);opacity:.85}}
@@ -1837,8 +1839,10 @@ h1{font:500 112px/.93 var(--display);letter-spacing:-.02em;color:#e8e4de}
 .paper-wrap{left:0;top:707px;width:1090px;height:373px;z-index:5;will-change:transform,opacity}
 .paper-wrap img{width:100%;height:100%;object-fit:fill}
 .paper-wrap .copy{position:absolute;left:70px;right:62px;top:98px;color:#181411;font-size:27px;line-height:1.42}
-#space-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#stars{position:absolute;inset:0;pointer-events:none}
+#s4{overflow:visible}
+#space-bg,#stars{position:absolute;left:50%;top:50%;width:var(--omega-view-w,100%);height:var(--omega-view-h,100%);transform:translate(-50%,-50%);pointer-events:none}
+#space-bg{object-fit:cover}
+#space-visual{z-index:1}
 .star{position:absolute;background:#deefff;border-radius:50%;box-shadow:0 0 5px #bce3ff;animation:star-glow var(--speed) var(--delay) infinite ease-in-out}
 @keyframes star-glow{0%,100%{opacity:.1} 48%{opacity:.72} 68%{opacity:.33}}
 #orbital{position:absolute;left:439px;top:38px;width:1042px;height:724px;transform-origin:center center;will-change:transform}
@@ -1861,7 +1865,8 @@ h1{font:500 112px/.93 var(--display);letter-spacing:-.02em;color:#e8e4de}
 .portrait #text2{left:90px;top:1100px;width:900px}
 .portrait .four-panel{left:25px;top:270px;transform:scale(.93)}
 .portrait #s3 .visual-wide{top:340px}
-.portrait #s3{background:linear-gradient(180deg,#02050b 8%,#102334 33%,#06090d 63%,#000 85%)}
+.portrait #s3{overflow:visible;background:linear-gradient(180deg,#02050b 8%,#102334 33%,#06090d 63%,#000 85%)}
+.portrait #s3::before{content:"";position:absolute;left:50%;top:50%;width:var(--omega-view-w,100%);height:var(--omega-view-h,100%);transform:translate(-50%,-50%);background:linear-gradient(180deg,#02050b 8%,#102334 33%,#06090d 63%,#000 85%);pointer-events:none}
 .portrait .paper-wrap{left:40px;top:989px;width:1000px;height:565px}
 .portrait .paper-wrap .copy{top:140px;left:70px;right:65px;font-size:38px;line-height:1.43}
 .portrait #s4 .visual-wide{top:330px}
@@ -1891,9 +1896,9 @@ h1{font:500 112px/.93 var(--display);letter-spacing:-.02em;color:#e8e4de}
   <div class="paper-wrap" id="paper"><img data-asset="30" alt=""><p class="copy">Через&nbsp;Omega музыкант исследовал культуру знаменитостей, превращающую индивидуальность в&nbsp;коммерческий продукт. Его противоположностью стал более чувствительный персонаж Alpha, раскрывающий темы одиночества и&nbsp;эмоциональной уязвимости.</p></div>
 </section>
 <section class="stage" id="s4" aria-label="Инопланетянин в шаре">
+  <img id="space-bg" data-asset="17" alt="">
+  <div id="stars"></div>
   <div class="visual-wide" id="space-visual">
-    <img id="space-bg" data-asset="17" alt="">
-    <div id="stars"></div>
     <div id="space-decoration"></div>
     <div id="orbital">
       <div id="face-mask"><img data-asset="19" alt="Лицо Omega"></div>
@@ -1952,7 +1957,7 @@ const bR=art(pics,26,1419,551,482,373,'photo-stack','base-right');
 const tL=art(pics,27,34,548,302,407,'photo-stack','top-left');
 const tR=art(pics,28,1517,511,351,468,'photo-stack','top-right');
 let seed=721;function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-for(let i=0;i<95;i++){let s=make('span','star',byId('stars'));const size=1+random()*2.2;Object.assign(s.style,{left:px(random()*1917),top:px(random()*1077),width:px(size),height:px(size)});s.style.setProperty('--speed',(2.8+random()*6.5)+'s');s.style.setProperty('--delay',(-random()*9)+'s')}
+for(let i=0;i<95;i++){let s=make('span','star',byId('stars'));const size=1+random()*2.2;Object.assign(s.style,{left:(random()*99.84)+'%',top:(random()*99.72)+'%',width:px(size),height:px(size)});s.style.setProperty('--speed',(2.8+random()*6.5)+'s');s.style.setProperty('--delay',(-random()*9)+'s')}
 document.querySelectorAll('img[data-asset]').forEach(img=>{img.src=assets[img.dataset.asset];img.draggable=false;img.decoding='async'});
 const canvas=byId('canvas'), viewport=byId('viewport'),track=byId('track'),stages=[1,2,3,4].map(i=>byId('s'+i));
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -1960,7 +1965,7 @@ const smooth=(a,b,x)=>{const v=clamp((x-a)/(b-a));return v*v*(3-2*v)};
 const set=(el,o,t)=>{el.style.opacity=o;if(t!==undefined)el.style.transform=t};
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,target=0,raf=0,portrait=false,edgeOffset=0;
-function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;portrait=w/h<1;canvas.classList.toggle('portrait',portrait);const scale=Math.min(w/(portrait?1080:1920),h/(portrait?1920:1080));canvas.style.transform='translate(-50%,-50%) scale('+scale+')';const logicalWidth=portrait?1080:1920;const sideGap=Math.max(0,(w/scale-logicalWidth)/2);edgeOffset=sideGap/(portrait?.5625*.94:1);onScroll(true)}
+function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;portrait=w/h<1;canvas.classList.toggle('portrait',portrait);const scale=Math.min(w/(portrait?1080:1920),h/(portrait?1920:1080));canvas.style.transform='translate(-50%,-50%) scale('+scale+')';canvas.style.setProperty('--omega-view-w',px(Math.ceil(w/scale)+2));canvas.style.setProperty('--omega-view-h',px(Math.ceil(h/scale)+2));const logicalWidth=portrait?1080:1920;const sideGap=Math.max(0,(w/scale-logicalWidth)/2);edgeOffset=sideGap/(portrait?.5625*.94:1);onScroll(true)}
 function draw(p){
  const a0=1-smooth(.84,1.14,p),a1=smooth(.82,1.13,p)*(1-smooth(1.83,2.13,p)),a2=smooth(1.83,2.12,p)*(1-smooth(2.84,3.14,p)),a3=smooth(2.86,3.15,p);
  const aa=[a0,a1,a2,a3];let active=aa.indexOf(Math.max(...aa));stages.forEach((s,i)=>{s.style.opacity=aa[i];s.setAttribute('aria-hidden',i===active?'false':'true')});
@@ -2203,7 +2208,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -2573,7 +2578,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -2942,7 +2947,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -3352,7 +3357,7 @@ addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)r
 addEventListener('DOMContentLoaded',()=>{ready=true;send('ready')},{once:true});
 function modal(){return document.querySelector('dialog[open]')}
 function hasOverflow(target,axis){let el=target instanceof Element?target:null;while(el&&el!==document.body&&el!==document.documentElement){const cs=getComputedStyle(el);if(axis==='x'&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+3)return true;if(axis==='y'&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+3)return true;el=el.parentElement}return false}
-addEventListener('wheel',e=>{if(!active||e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;if(modal())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&hasOverflow(e.target,'x'))return;if(hasOverflow(e.target,'y'))return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;send('wheel',{dy:e.deltaY*m})},{capture:true,passive:false});
 let touch=null;
 addEventListener('touchstart',e=>{if(!active||e.touches.length!==1){touch=null;return}const t=e.touches[0];touch={x:t.clientX,y:t.clientY,lastY:t.clientY,lastTime:performance.now(),velocity:0,axis:'',localY:!!modal()||hasOverflow(e.target,'y'),localX:hasOverflow(e.target,'x')};send('touchstart')},{capture:true,passive:true});
 addEventListener('touchmove',e=>{if(!touch||e.touches.length!==1){touch=null;return}const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
@@ -3888,8 +3893,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const CHAPTERS=['Как менялся Мэрилин Мэнсон','Пять лиц','Рождение монстра','Костюм как оболочка','Инопланетянин Omega','Религиозная символика','Мир театра и кабаре','Современный Мэрилин Мэнсон','Метаморфозы'];
 const LENGTHS=[4.7,4.3,5.2,4.9,8,10.5,11,16,14.8], CHANNEL='metamorphoses-v1';
 const stage=document.getElementById('master-stage'),track=document.getElementById('master-track'),curtain=document.getElementById('master-curtain'),left=document.getElementById('master-curtain-left'),right=document.getElementById('master-curtain-right'),loading=document.getElementById('master-loading'),progress=document.getElementById('master-progress');
-const frameMap=new Map(), segments=[];let total=0,lastDisplayed=null,scheduled=0,viewH=0,glide=0,resizeRaf=0,touchOwner=null;
-for(let i=0;i<CHAPTERS.length;i++){segments.push({i,start:total,end:total+LENGTHS[i],kind:'chapter'});total+=LENGTHS[i];if(i<CHAPTERS.length-1){const length=i===5?.96:.22;segments.push({i,start:total,end:total+length,kind:i===5?'curtain':'fade'});total+=length}}
+const frameMap=new Map(), segments=[];let total=0,lastDisplayed=null,scheduled=0,viewH=0,glide=0,resizeRaf=0,touchOwner=null,wheelOwner=null,wheelUntil=0;
+for(let i=0;i<CHAPTERS.length;i++){segments.push({i,start:total,end:total+LENGTHS[i],kind:'chapter'});total+=LENGTHS[i];if(i===5){const length=.96;segments.push({i,start:total,end:total+length,kind:'curtain'});total+=length}}
 const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
 function locate(units){const u=Math.max(0,Math.min(total,units));const s=segments.find(v=>u<v.end)||segments[segments.length-1];return {s,p:clamp((u-s.start)/(s.end-s.start))}}
 function getAsset(id){return document.getElementById('meta-asset-'+id).textContent}
@@ -3917,22 +3922,18 @@ function update(){scheduled=0;if(!viewH)return;const units=scrollY/viewH,{s,p}=l
  const want=new Map();let curtainOpen=null;
  if(s.kind==='chapter'){
    if(a.ready){want.set(a.i,{alpha:1,p,layer:2,interactive:true});lastDisplayed=a.i}
-   else if(lastDisplayed!==null&&frameMap.get(lastDisplayed)?.ready){const prev=frameMap.get(lastDisplayed);want.set(prev.i,{alpha:1,p:prev.p,layer:1,interactive:false});}
+   else if(lastDisplayed!==null&&frameMap.get(lastDisplayed)?.ready){const prev=frameMap.get(lastDisplayed);want.set(prev.i,{alpha:1,p:prev.p,layer:1,interactive:true});}
    if(s.i===6&&!a.ready)curtainOpen=0;
  }else if(s.kind==='curtain'){
-   if(a.ready){want.set(a.i,{alpha:1,p:1,layer:1,interactive:false});lastDisplayed=a.i}
-   if(p>.999&&b?.ready){want.clear();want.set(b.i,{alpha:1,p:0,layer:2,interactive:false});lastDisplayed=b.i}
+   if(a.ready){want.set(a.i,{alpha:1,p:1,layer:1,interactive:true});lastDisplayed=a.i}
+   if(p>.999&&b?.ready){want.clear();want.set(b.i,{alpha:1,p:0,layer:2,interactive:true});lastDisplayed=b.i}
    curtainOpen=1-smooth(p);
- }else{
-   if(a.ready)want.set(a.i,{alpha:1,p:1,layer:1,interactive:false});
-   if(b?.ready){want.set(b.i,{alpha:a.ready?smooth(p):1,p:0,layer:2,interactive:false});if(p>.5||!a.ready)lastDisplayed=b.i}
-   else if(a.ready)lastDisplayed=a.i;
  }
- if(!want.size&&lastDisplayed!==null&&frameMap.get(lastDisplayed)?.ready){const f=frameMap.get(lastDisplayed);want.set(f.i,{alpha:1,p:f.p,layer:1,interactive:false})}
+ if(!want.size&&lastDisplayed!==null&&frameMap.get(lastDisplayed)?.ready){const f=frameMap.get(lastDisplayed);want.set(f.i,{alpha:1,p:f.p,layer:1,interactive:true})}
  for(const f of frameMap.values()){const d=want.get(f.i);if(d)display(f,d.alpha,d.p,d.layer,d.interactive);else display(f,0,f.p,0,false)}
  setCurtain(curtainOpen);loading.hidden=want.size>0||curtainOpen===0;progress.style.transform='scaleX('+clamp(units/total)+')';
  // Keep no more than the active transition and its immediately adjacent chapter(s).
- const compact=stage.clientWidth<900||matchMedia('(pointer:coarse)').matches;const keepPrevious=preloadPrev>=0&&(!compact||s.kind==='chapter'&&p<.12);const keepNext=!compact||s.kind!=='chapter'||!keepPrevious;const needed=new Set([s.i,...want.keys()]);if(keepNext)needed.add(s.i+1);if(keepPrevious)needed.add(preloadPrev);if(touchOwner!==null&&frameMap.has(touchOwner))needed.add(touchOwner);
+ const compact=stage.clientWidth<900||matchMedia('(pointer:coarse)').matches;const keepPrevious=preloadPrev>=0&&(!compact||s.kind==='chapter'&&p<.12);const keepNext=!compact||s.kind!=='chapter'||!keepPrevious;const needed=new Set([s.i,...want.keys()]);if(keepNext)needed.add(s.i+1);if(keepPrevious)needed.add(preloadPrev);if(touchOwner!==null&&frameMap.has(touchOwner))needed.add(touchOwner);if(wheelOwner!==null&&performance.now()<wheelUntil&&frameMap.has(wheelOwner))needed.add(wheelOwner);
  for(const i of [...frameMap.keys()])if(!needed.has(i))drop(i);
  // Start preloading one frame per idle turn, prioritizing the following chapter.
  if(!b&&keepNext&&preloadNext<CHAPTERS.length&&!frameMap.has(preloadNext))getFrame(preloadNext);
@@ -3943,9 +3944,10 @@ function moveBy(dy){if(!Number.isFinite(dy))return;window.scrollBy(0,dy);schedul
 function startGlide(v){cancelGlide();v=Math.max(-2.2,Math.min(2.2,v));if(Math.abs(v)<.08||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let last=performance.now();function step(t){const dt=Math.min(32,t-last);last=t;const y=scrollY;moveBy(v*dt);v*=Math.pow(.92,dt/16);if(Math.abs(v)>.04&&Math.abs(scrollY-y)>.1)glide=requestAnimationFrame(step);else glide=0}glide=requestAnimationFrame(step)}
 addEventListener('message',e=>{const d=e.data;if(d?.channel!==CHANNEL||!Number.isInteger(d.chapter))return;const f=frameMap.get(d.chapter);if(!f||e.source!==f.node.contentWindow)return;
  if(d.type==='ready'){markReady(f);return}
- // The displayed frame owns user input; near chapter boundaries, the parent itself receives it.
+ // A wheel gesture may remain captured by the frame it started in, even after the visible chapter changes.
+ if(d.type==='wheel'){if(!f.ready)return;wheelOwner=f.i;wheelUntil=performance.now()+450;cancelGlide();moveBy(Number(d.dy));return}
  if(!f.interactive&&!(touchOwner===f.i&&['touchmove','touchend','touchcancel'].includes(d.type)))return;
- if(d.type==='wheel'||d.type==='touchmove'){cancelGlide();moveBy(Number(d.dy))}
+ if(d.type==='touchmove'){cancelGlide();moveBy(Number(d.dy))}
  else if(d.type==='touchstart'){touchOwner=f.i;cancelGlide()}
  else if(d.type==='touchend'){touchOwner=null;startGlide(Number(d.velocity)||0);schedule()}
  else if(d.type==='touchcancel'){touchOwner=null;schedule()}
@@ -3953,7 +3955,7 @@ addEventListener('message',e=>{const d=e.data;if(d?.channel!==CHANNEL||!Number.i
 });
 function resize(){resizeRaf=0;const old=viewH,newH=stage.clientHeight||innerHeight;const units=old?scrollY/old:0;viewH=newH;track.style.height=Math.round((total+1)*viewH)+'px';if(old&&old!==newH)window.scrollTo(0,units*newH);for(const f of frameMap.values()){f.appliedP=null;apply(f,true)}schedule()}
 addEventListener('resize',()=>{if(!resizeRaf)resizeRaf=requestAnimationFrame(resize)},{passive:true});
-addEventListener('scroll',schedule,{passive:true});addEventListener('wheel',cancelGlide,{passive:true});addEventListener('touchstart',cancelGlide,{passive:true});addEventListener('keydown',cancelGlide);
+addEventListener('scroll',schedule,{passive:true});addEventListener('wheel',e=>{if(e.ctrlKey)return;cancelGlide();if(e.cancelable)e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?viewH:1;moveBy(e.deltaY*m)},{passive:false,capture:true});addEventListener('touchstart',cancelGlide,{passive:true});addEventListener('keydown',cancelGlide);
 setupCurtain();resize();schedule();
 })();
 </script>
